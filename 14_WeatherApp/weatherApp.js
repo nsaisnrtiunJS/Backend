@@ -9,6 +9,8 @@ const rl = readline.createInterface({
 })
 
 rl.question('Enter your city : ', async (city) => {
+
+    //take your api from openweathermap
     const apiKey = 'Enter your API Key' //Replace with API key
     const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`
 

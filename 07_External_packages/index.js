@@ -1,19 +1,34 @@
 // In this section we see some example of External packages 
 
 // 01. 
-// import _ from 'lodash'  // used to utility functions 
-// const { cloneDeep } = _
+import _ from 'lodash'  // used to utility functions 
+const { cloneDeep } = _
 
 // From one array to make multiple chunked array 
 // const arr = [1,2,3,4,5,6,7,8,9,10]
 // const chunkedArr = _.chunk(arr, 3)
 // console.log(chunkedArr)
 
-// // Make deep clone object 
-// const obj = {a:1,b:2,c:{d:3,e:4}}
-// const clonedObj = cloneDeep(obj)
-// console.log(clonedObj)
 
+
+
+// // // Make deep clone object 
+// const obj = { a: 1, b: 2, c: { d: 3, e: 4 } };
+
+// // Shallow copy: c still points to the same inner object
+// const shallow = { ...obj };
+// shallow.c.d = 99;
+// console.log(obj.c.d); // 99  <-- original was affected!
+// console.log(obj)  // Original Object
+// console.log(shallow) // New Object
+
+// // Deep copy: c is a separate object in memory
+// const deep = structuredClone(obj);
+// deep.c.d = 500;
+// console.log(obj.c.d); // 99  <-- original stays untouched!
+// console.log(obj)  // Original Object
+// console.log(deep) // New Object
+ 
 
 
 

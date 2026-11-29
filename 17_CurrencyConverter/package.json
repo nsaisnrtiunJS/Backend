@@ -5,6 +5,7 @@
   "type":"module",
   "scripts": {
     "node": "node currency.js",
+    "dev": "nodemon currency.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

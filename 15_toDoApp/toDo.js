@@ -51,6 +51,7 @@ const handleMenu = (options) => {
             if (tasks.length === 0) { //agar tasks length 0 he to 'No tasks' likhdo
                 console.log(`No tasks found! `)
             } else {
+                console.log(`Your all task are : `)
                 //agr task he to fir use sequence wise save kardo for example -> 1. coding
                 tasks.forEach((t, index) => {
                     console.log(`${index + 1}. ${t.task}`)
