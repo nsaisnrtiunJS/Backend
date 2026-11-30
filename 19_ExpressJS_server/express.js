@@ -1,19 +1,24 @@
 import express from 'express'
+import {add,sub,mul} from './math.js'
+
 const app = express()
-const PORT = 3002
+const port = 3002
 
 app.get('/', (req,res) => {
-    res.send('Hello world! Welcome to expressJS')
+    res.send('<h1>Welcome Home expressJS</h1>')
+    console.log(add(2,3))
+    console.log(sub(5,2))
+    console.log(mul(2,3))
 })
 
 app.get('/about', (req,res) => {
-    res.send('This is an About page')
+    res.send('<h1>Hello About expressJS</h1>')
 })
 
-app.get('/products', (req,res) => {
-    res.send('This is a Product page')
+app.get('/profile', (req,res) => {
+    res.send('<h1>Hello Profile expressJS</h1>')
 })
 
-app.listen(PORT, () => {
-    console.log(`Server is listing on http://localhost:${PORT}`)
+app.listen(port, () => {
+    console.log(`Server is running on port http://localhost:3002`)
 })
