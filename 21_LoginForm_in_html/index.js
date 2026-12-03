@@ -9,9 +9,14 @@ import { fileURLToPath } from 'url'
 const app = express()
 const PORT = 3000
 
-const filepath = path.resolve()  // this is use for see 404 page 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
+const filepath = path.resolve()  // this is use for see 404 page implementation
+
+
+// Link css file using 
+app.use(express.static('public'))
+
 
 app.get('/', (req,res) =>{
     // res.send(home())
@@ -19,7 +24,8 @@ app.get('/', (req,res) =>{
     // res.sendFile(path.join(__dirname, 'pages', 'home.html'))  // using this html file will be linked
     // OR 
     console.log(filepath)
-    res.sendFile(filepath + '/pages/home.html')
+    // res.sendFile(filepath + '/pages/home.html')
+    res.sendFile(filepath + '/index.html')
 })
 
 app.get('/login', (req,res) => {
@@ -34,6 +40,7 @@ app.post('/submit', (req,res) => {
     res.sendFile(path.join(__dirname, 'pages', 'submit.html')) // using this html file will be linked
 })
 
+// Here 404 page code status implementation
 app.use((req,res) => {
     res.status(404).sendFile(filepath + '/pages/404.html')
 })
