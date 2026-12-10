@@ -7,6 +7,17 @@ const app = express()
 const port = 3005;
 
 app.use(morgan('dev'))
+app.use(cors())
+
+const limiter = rateLimit({
+    windowMs : 15 * 60 * 1000,
+    max : 25,
+    message : 'Too many API request, please try again after 15 minutes',
+    standardHeaders : true,
+    legacyHeaders : false
+})
+
+app.use('/', limiter)
 
 app.get('/', (req,res) => {
     res.send(`Hello from third-party middleware`)
