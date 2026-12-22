@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Dynamic Route & Conditions </title>
+</head>
+<body>
+
+    <% if(user){%>
+    <h1> Dynamic Route & Conditions </h1>
+    <p>Id : <%= user.id %> </p>
+    <p>Name : <%= user.name %> </p>
+    <p>Role : <%= user.role %> </p>
+
+    <% if(user.role === 'Admin') {%> 
+        <p><strong><%= user.name %> has full access.</strong></p>
+    <%} else if(user.role === 'Editor'){%>
+        <p><strong><%= user.name %> can edit content.</strong></p>
+     <%} else{%>
+        <p><strong><%= user.name %> has limited access.</strong></p>
+     <%}%>
+
+     <%} else {%>
+        <h1>User Not Found</h1>
+    <%}%>
+    
+</body>
+</html>
